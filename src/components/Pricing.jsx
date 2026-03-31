@@ -31,49 +31,50 @@ const Pricing = () => {
   ];
 
   return (
-    <div className="py-32 px-4 md:px-8">
+    <div className="py-32 px-4 md:px-8 bg-base-100">
       <div className="text-center mb-24 px-4">
-        <h2 className="text-4xl md:text-7xl font-black mb-8 tracking-tighter">Simple, Transparent Pricing</h2>
-        <p className="text-xl md:text-2xl text-base-content/40 max-w-3xl mx-auto font-bold mb-4">Choose the plan that fits your needs. Upgrade or downgrade anytime.</p>
+        <h2 className="text-4xl md:text-7xl font-black mb-8 tracking-tighter text-[#101727]">Simple, Transparent Pricing</h2>
+        <p className="text-xl md:text-2xl text-base-content/40 max-w-3xl mx-auto font-bold opacity-80 leading-relaxed tracking-wide">Choose the plan that fits your needs. Upgrade or downgrade anytime.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 max-w-7xl mx-auto px-4 lg:px-0">
         {plans.map((plan, idx) => (
           <div 
             key={idx} 
-            className={`card shadow-2xl relative rounded-[3rem] transition-transform hover:-translate-y-4 duration-500 overflow-hidden ${plan.isPopular ? 'text-white scale-110 z-10' : 'bg-base-100 border border-base-200'}`}
+            className={`card shadow-2xl relative rounded-[3rem] transition-all hover:translate-y-[-12px] duration-500 overflow-visible p-8 md:p-10 ${plan.isPopular ? 'text-white scale-110 z-10 border-none' : 'bg-base-100 border border-base-200'}`}
             style={plan.isPopular ? { background: primaryGradient } : {}}
           >
             {plan.isPopular && (
-              <div className="badge border-none text-primary font-black absolute top-6 right-8 px-5 py-4 h-auto rounded-full bg-white shadow-xl z-20 uppercase tracking-widest text-xs">Most Popular</div>
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-6 py-2 bg-[#FEF3C7] text-[#D97706] text-xs font-black rounded-full shadow-lg z-20 whitespace-nowrap uppercase tracking-widest border border-[#FCD34D]">Most Popular</div>
             )}
-            <div className="card-body p-10 md:p-12 h-full flex flex-col">
-              <h3 className="text-3xl font-black mb-2 tracking-tight">{plan.name}</h3>
-              <p className={`mb-8 text-lg font-bold ${plan.isPopular ? 'opacity-80' : 'text-base-content/40'}`}>{plan.description}</p>
+            
+            <div className="card-body p-4 flex flex-col h-full">
+              <h3 className={`text-3xl font-black mb-2 tracking-tight ${plan.isPopular ? 'text-white' : 'text-[#101727]'}`}>{plan.name}</h3>
+              <p className={`mb-10 text-lg font-bold opacity-80 ${plan.isPopular ? 'text-white/80' : 'text-base-content/40'}`}>{plan.description}</p>
               
-              <div className="text-6xl font-black flex items-baseline gap-2 mb-10 tracking-tighter">
-                <span className={plan.isPopular ? 'text-white' : 'text-gradient-primary'}>${plan.price}</span>
-                <span className={`text-xl font-bold opacity-40 uppercase tracking-wider ${plan.isPopular ? 'text-white/60' : 'text-base-content/40'}`}>/ Mo</span>
+              <div className="flex items-baseline gap-2 mb-10">
+                <span className={`text-6xl font-black tracking-tighter ${plan.isPopular ? 'text-white' : 'text-gradient-primary'}`}>${plan.price}</span>
+                <span className={`text-xl font-bold opacity-40 uppercase tracking-widest ${plan.isPopular ? 'text-white/60' : 'text-base-content/40'}`}>/ Mo</span>
               </div>
 
-              <div className={`divider opacity-10 mb-8 ${plan.isPopular ? 'border-white/20' : ''}`}></div>
+              <div className={`divider opacity-10 mb-10 ${plan.isPopular ? 'bg-white/20' : 'bg-base-content/5'}`}></div>
 
-              <ul className="space-y-5 mb-12 flex-1">
+              <ul className="space-y-6 mb-12 flex-1">
                 {plan.features.map((feature, fIdx) => (
                   <li key={fIdx} className="flex items-start gap-4 text-lg font-bold">
-                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center p-1 shrink-0 shadow-md ${plan.isPopular ? 'bg-white text-primary' : 'text-white'}`}
+                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center p-1 shrink-0 ${plan.isPopular ? 'bg-white text-primary' : 'text-white'}`}
                          style={!plan.isPopular ? { background: primaryGradient } : {}}>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5" d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <span className={plan.isPopular ? 'text-white/90' : 'text-base-content/80'}>{feature}</span>
+                    <span className={plan.isPopular ? 'text-white/90' : 'text-base-content/60'}>{feature}</span>
                   </li>
                 ))}
               </ul>
 
               <div className="card-actions mt-auto">
-                <button className={`btn w-full rounded-[2rem] h-auto py-6 text-xl font-black border-none shadow-2xl transition-all active:scale-95 ${plan.isPopular ? 'bg-white text-primary hover:bg-neutral-100 shadow-white/10' : 'text-white shadow-primary/20'}`}
+                <button className={`btn w-full rounded-2xl h-16 md:h-18 text-xl font-black border-none shadow-2xl transition-all active:scale-95 ${plan.isPopular ? 'bg-white text-primary hover:bg-white hover:scale-101 border-none' : 'text-white shadow-primary/20'}`}
                         style={!plan.isPopular ? { background: primaryGradient } : {}}>
                   {plan.buttonText}
                 </button>
